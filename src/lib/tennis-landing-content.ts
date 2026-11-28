@@ -23,8 +23,18 @@ import {
 
 export const TENNIS_LANDING_PATH = "/professores-de-tenis" as const;
 
-/** Plan the sign-up buttons preselect: the same one the pricing slider starts on. */
-export const TENNIS_DEFAULT_PLAN = "essential" as const;
+/** Plan the sign-up buttons preselect and the pricing slider opens on: 25 students fits most teachers. */
+export const TENNIS_DEFAULT_PLAN = "basic" as const;
+
+/** The page says "aluno" everywhere the home says "assinante". */
+export const tennisSubscriberWord = { one: "aluno", many: "alunos" };
+
+/** Monthly fee in every demo on the page, in reais. */
+export const TENNIS_EXAMPLE_FEE = 280;
+
+/** Prefilled WhatsApp message: tells support the visitor came from the tennis page. */
+export const tennisWhatsAppMessage =
+  "Olá! Sou professor(a) de tênis/beach tennis, vim pela página do Mensaliza e quero saber mais.";
 
 const basic = pricingTiers.find((tier) => tier.id === "basic");
 const plus = pricingTiers.find((tier) => tier.id === "plus");
@@ -119,9 +129,8 @@ export const tennisHowItWorks: HowItWorksContent = {
         "Ele recebe uma mensagem de boas-vindas e responde “Sim” para autorizar. Sem esse sim, nenhuma cobrança sai.",
     },
   ],
-  // The form mirrors the app, which calls everyone "assinante".
   example: {
-    formTitle: "Novo assinante",
+    formTitle: "Novo aluno",
     name: "Ana",
     value: "R$ 280,00",
     whatsapp: "(19) 98765-4321",

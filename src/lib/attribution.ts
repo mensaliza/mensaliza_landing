@@ -4,7 +4,8 @@
  * The app reads `utm_*` from the `/auth/register` URL and saves them on the
  * new account, so every link to sign-up must carry them. Visitors often land
  * on a blog post or `/?utm_source=…` and click later on another page, so the
- * first-touch values are kept in sessionStorage for the visit.
+ * values are kept in sessionStorage for the visit. A URL with its own UTMs (a new
+ * ad click in the same tab) replaces them: each creative gets its own sign-ups.
  */
 
 const STORAGE_KEY = "mensaliza:attribution";
@@ -40,12 +41,11 @@ function fromSearch(search: string): Attribution {
   return found;
 }
 
-/** Call once per page load. Keeps the first values seen in this visit. */
+/** Call once per page load. A URL with UTMs replaces what this visit had stored. */
 export function captureAttribution() {
   if (typeof window === "undefined") return;
   const current = fromSearch(window.location.search);
   if (Object.keys(current).length === 0) return;
-  if (Object.keys(readStored()).length > 0) return;
 
   try {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(current));
@@ -58,10 +58,9 @@ export function captureAttribution() {
 export function withAttribution(href: string): string {
   if (typeof window === "undefined") return href;
 
-  const attribution = {
-    ...fromSearch(window.location.search),
-    ...readStored(),
-  };
+  // The current URL wins as a whole, so UTMs from two different ads never get mixed.
+  const current = fromSearch(window.location.search);
+  const attribution = Object.keys(current).length > 0 ? current : readStored();
   if (Object.keys(attribution).length === 0) return href;
 
   try {

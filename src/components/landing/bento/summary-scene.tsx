@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 
+import { formatReais, useExampleFee, useSubscriberWord } from "@/components/landing/landing-campaign";
 import { useDemoPlayback } from "@/components/landing/whatsapp-demo/use-demo-playback";
 
 import { StatusChip } from "./status-chip";
@@ -28,6 +29,9 @@ function SummaryLine({ label, detail }: { label: string; detail: string }) {
 export function SummaryScene() {
   const { ref, inView, reducedMotion } = useDemoPlayback<HTMLDivElement>(0.4);
   const shown = inView || reducedMotion;
+  const fee = useExampleFee();
+  const word = useSubscriberWord();
+  const line = (count: number) => `${count} ${word.many}, ${formatReais(count * fee)}`;
 
   return (
     <div
@@ -46,9 +50,9 @@ export function SummaryScene() {
         >
           <p className="font-semibold">Bom dia! Seu resumo de hoje:</p>
           <div className="mt-2 flex flex-col gap-1.5">
-            <SummaryLine label="A receber" detail="4 assinantes, R$ 600,00" />
-            <SummaryLine label="Em atraso" detail="2 assinantes, R$ 300,00" />
-            <SummaryLine label="Vencem amanhã" detail="3 assinantes, R$ 450,00" />
+            <SummaryLine label="A receber" detail={line(4)} />
+            <SummaryLine label="Em atraso" detail={line(2)} />
+            <SummaryLine label="Vencem amanhã" detail={line(3)} />
           </div>
           <span className="mt-1 block text-right text-[11px] text-foreground/55">08:00</span>
         </div>

@@ -1,10 +1,11 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import { SectionViewTracker } from "@/components/landing/section-view-tracker";
 import { SignupButton } from "@/components/landing/signup-button";
 import { trackWhatsAppClick } from "@/components/landing/whatsapp-floating-button";
 import { TRIAL_DAYS, TRIAL_TERMS } from "@/lib/landing-content";
-import { getWhatsAppHref } from "@/lib/site-urls";
 
 /** Copy for a campaign page; the home uses the defaults. */
 export type CtaContent = { title: string; description: string };
@@ -17,6 +18,7 @@ const HOME_CTA: CtaContent = {
 
 /** Last call: the same sign-up as the hero, with WhatsApp for whoever still has a question. */
 export function CtaSection({ content = HOME_CTA }: { content?: CtaContent }) {
+  const whatsAppHref = useWhatsAppHref();
   return (
     <section
       id="comecar"
@@ -44,7 +46,7 @@ export function CtaSection({ content = HOME_CTA }: { content?: CtaContent }) {
         <p className="text-background/80">
           Prefere conversar antes?{" "}
           <a
-            href={getWhatsAppHref()}
+            href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("cta_section")}

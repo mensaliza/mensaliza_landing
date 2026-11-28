@@ -1,5 +1,6 @@
 "use client";
 
+import { useExampleMonth } from "@/components/landing/landing-campaign";
 import { PanelCard } from "@/components/landing/whatsapp-demo/panel-card";
 import type { DemoStage } from "@/components/landing/whatsapp-demo/whatsapp-conversation-demo";
 
@@ -20,13 +21,14 @@ function PastMonth({ month, className }: { month: string; className: string }) {
 
 export function MonthScene() {
   const { ref, step } = useStepLoop(STEPS, 3);
+  const month = useExampleMonth();
 
   return (
     <div ref={ref} className="absolute inset-0">
       <PastMonth month="Setembro" className="top-3 w-[13rem] opacity-70" />
       <PastMonth month="Outubro" className="top-8 w-[14.75rem]" />
       <div className="absolute top-[3.25rem] left-1/2 w-[16.5rem] -translate-x-1/2">
-        <PanelCard stage={STAGES[step]} />
+        <PanelCard stage={STAGES[step]} month={month} />
       </div>
     </div>
   );

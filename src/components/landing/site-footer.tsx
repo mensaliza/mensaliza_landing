@@ -1,5 +1,7 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import Link from "next/link";
 
 import type { HeaderNavLink } from "@/components/landing/site-header";
@@ -13,7 +15,6 @@ import {
   INSTAGRAM_URL,
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP_DISPLAY,
-  SUPPORT_WHATSAPP_URL,
   getLoginLinkProps,
 } from "@/lib/site-urls";
 
@@ -54,6 +55,7 @@ export function SiteFooter({
   tagline = "Cobrança de mensalidade no WhatsApp. O Pix cai direto na sua conta.",
 }: SiteFooterProps = {}) {
   const loginLink = getLoginLinkProps();
+  const whatsAppHref = useWhatsAppHref();
 
   return (
     <footer className="border-t border-border bg-background px-4 py-12 text-foreground sm:px-6 sm:py-16 lg:px-8">
@@ -151,7 +153,7 @@ export function SiteFooter({
               {SUPPORT_EMAIL}
             </a>
             <a
-              href={SUPPORT_WHATSAPP_URL}
+              href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Falar com o suporte no WhatsApp: ${SUPPORT_WHATSAPP_DISPLAY}`}

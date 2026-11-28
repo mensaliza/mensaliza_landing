@@ -1,5 +1,7 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import { SectionShell } from "@/components/landing/section-shell";
 import { trackWhatsAppClick } from "@/components/landing/whatsapp-floating-button";
 import {
@@ -10,7 +12,6 @@ import {
 } from "@/components/ui/accordion";
 import { faqItems } from "@/lib/landing-content";
 import { trackLandingFaqExpanded } from "@/lib/landing-analytics";
-import { getWhatsAppHref } from "@/lib/site-urls";
 
 /** Copy for a campaign page; the home uses the defaults. */
 export type FaqContent = {
@@ -21,6 +22,7 @@ export type FaqContent = {
 const HOME_FAQ: FaqContent = { title: "Dúvidas antes de começar", items: faqItems };
 
 export function FaqSection({ content = HOME_FAQ }: { content?: FaqContent }) {
+  const whatsAppHref = useWhatsAppHref();
   return (
     <SectionShell id="faq" labelledBy="faq-titulo" tinted analyticsSection="faq">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">
@@ -34,7 +36,7 @@ export function FaqSection({ content = HOME_FAQ }: { content?: FaqContent }) {
           <p className="text-lg leading-relaxed text-foreground/75 text-pretty">
             Não achou a sua?{" "}
             <a
-              href={getWhatsAppHref()}
+              href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick("faq")}

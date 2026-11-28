@@ -12,10 +12,16 @@ import { TennisTestimonials } from "@/components/landing/tennis/tennis-testimoni
 import { WhatsAppFloatingButton } from "@/components/landing/whatsapp-floating-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TENNIS_LANDING_AUDIENCE } from "@/lib/landing-analytics";
-import { buildBreadcrumbJsonLd, buildFaqPageJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+  buildPageMetadata,
+  withGeneratedImages,
+} from "@/lib/seo";
 import { TENNIS_SIGNUP_CAMPAIGN_REF } from "@/lib/site-urls";
 import {
   TENNIS_DEFAULT_PLAN,
+  TENNIS_EXAMPLE_FEE,
   TENNIS_LANDING_PATH,
   tennisCta,
   tennisFaq,
@@ -24,16 +30,22 @@ import {
   tennisHowItWorks,
   tennisNavLinks,
   tennisPricingTitle,
+  tennisMonth,
   tennisRelief,
+  tennisSubscriberWord,
+  tennisWhatsAppMessage,
 } from "@/lib/tennis-landing-content";
 
-export const metadata = buildPageMetadata({
-  title: "Cobrança para professores de tênis e beach tennis",
-  openGraphTitle: "Cobrança para professores de tênis e beach tennis — Mensaliza",
-  description:
-    "Para professores de tênis e beach tennis: o Mensaliza cobra seus alunos no WhatsApp, o comprovante chega na mesma conversa e você confirma no painel. O Pix cai direto na sua conta.",
-  path: TENNIS_LANDING_PATH,
-});
+export const metadata = withGeneratedImages(
+  buildPageMetadata({
+    title: "Cobrança para professores de tênis e beach tennis",
+    openGraphTitle:
+      "Cobrança para professores de tênis e beach tennis — Mensaliza",
+    description:
+      "Para professores de tênis e beach tennis: o Mensaliza cobra seus alunos no WhatsApp, o comprovante chega na mesma conversa e você confirma no painel. O Pix cai direto na sua conta.",
+    path: TENNIS_LANDING_PATH,
+  }),
+);
 
 /** Campaign page: the home sections, in the home order, with copy for tennis teachers. */
 export default function ProfessoresDeTenisPage() {
@@ -44,13 +56,20 @@ export default function ProfessoresDeTenisPage() {
         signupRef: TENNIS_SIGNUP_CAMPAIGN_REF,
         plan: TENNIS_DEFAULT_PLAN,
         billingInterval: "monthly",
+        subscriberWord: tennisSubscriberWord,
+        exampleFee: TENNIS_EXAMPLE_FEE,
+        exampleMonth: tennisMonth,
+        whatsAppMessage: tennisWhatsAppMessage,
       }}
     >
       <JsonLd
         data={[
           buildBreadcrumbJsonLd([
             { name: "Início", path: "/" },
-            { name: "Professores de tênis e beach tennis", path: TENNIS_LANDING_PATH },
+            {
+              name: "Professores de tênis e beach tennis",
+              path: TENNIS_LANDING_PATH,
+            },
           ]),
           buildFaqPageJsonLd(tennisFaq.items),
         ]}

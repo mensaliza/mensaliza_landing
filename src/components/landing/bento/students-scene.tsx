@@ -2,35 +2,40 @@
 
 import { cn } from "cn";
 
+import { formatReais, useExampleFee, useSubscriberWord } from "@/components/landing/landing-campaign";
+
 import { StatusChip, type PaymentStatus } from "./status-chip";
 import { useStepLoop } from "./use-step-loop";
 
 /** 0: as it is · 1: Maria Clara pays · 2: Giovani's billing is switched off. */
 const STEPS = [2400, 2600, 3200] as const;
 
-type Row = { name: string; value: string; day: string; status: (step: number) => PaymentStatus };
+/** `fee` scales the page's example fee (R$ 150 on the home). Days are ones the app allows. */
+type Row = { name: string; fee: number; day: string; status: (step: number) => PaymentStatus };
 
 const ROWS: Row[] = [
-  { name: "Ana", value: "R$ 150", day: "Dia 17", status: () => "paid" },
-  { name: "Maria Clara", value: "R$ 180", day: "Dia 5", status: (step) => (step >= 1 ? "paid" : "open") },
-  { name: "Lucas", value: "R$ 150", day: "Dia 5", status: () => "late" },
-  { name: "Giovani", value: "R$ 120", day: "Dia 10", status: (step) => (step >= 2 ? "paused" : "open") },
+  { name: "Ana", fee: 1, day: "Dia 15", status: () => "paid" },
+  { name: "Maria Clara", fee: 1.2, day: "Dia 5", status: (step) => (step >= 1 ? "paid" : "open") },
+  { name: "Lucas", fee: 1, day: "Dia 5", status: () => "late" },
+  { name: "Giovani", fee: 0.8, day: "Dia 10", status: (step) => (step >= 2 ? "paused" : "open") },
 ];
 
 export function StudentsScene() {
   const { ref, step, reducedMotion } = useStepLoop(STEPS, 2);
   const billingOn = step < 2;
+  const fee = useExampleFee();
+  const word = useSubscriberWord();
 
   return (
     <div
       ref={ref}
       role="img"
-      aria-label="Exemplo da lista de assinantes: cada um com valor, dia de vencimento e status. A Maria Clara paga e a cobrança do Giovani é desligada."
+      aria-label={`Exemplo da lista de ${word.many}: cada um com valor, dia de vencimento e status. A Maria Clara paga e a cobrança do Giovani é desligada.`}
       className="absolute inset-0"
     >
       <div className="bento-piece bento-fade absolute top-10 left-6 w-[38rem] rounded-2xl sm:top-11 sm:left-8">
         <div className="flex items-baseline gap-2 border-b border-foreground/[0.06] px-5 py-3.5">
-          <span className="text-[14px] font-semibold">Assinantes</span>
+          <span className="text-[14px] font-semibold">{word.Many}</span>
           <span className="text-[12px] text-foreground/55 tabular-nums max-sm:hidden">32 ativos</span>
         </div>
         <ul>
@@ -48,7 +53,7 @@ export function StudentsScene() {
               >
                 <span className={cn("truncate font-medium transition-opacity", paused && "opacity-45")}>{row.name}</span>
                 <span className={cn("text-foreground/70 tabular-nums transition-opacity", paused && "opacity-45")}>
-                  {row.value}
+                  {formatReais(Math.round((fee * row.fee) / 10) * 10, { cents: false })}
                 </span>
                 <span className={cn("hidden text-foreground/55 tabular-nums transition-opacity sm:block", paused && "opacity-45")}>
                   {row.day}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -12,7 +14,6 @@ import { SIGNUP_CTA_LABEL, SIGNUP_CTA_SHORT_LABEL, headerNavLinks } from "@/lib/
 import { trackLandingCta, trackLandingNavClicked } from "@/lib/landing-analytics";
 import {
   getLoginLinkProps,
-  getWhatsAppHref,
   SUPPORT_WHATSAPP_DISPLAY,
 } from "@/lib/site-urls";
 import { cn } from "cn";
@@ -55,6 +56,7 @@ function toAnalyticsTarget(href: string) {
 }
 
 export function SiteHeader({ blendWithHero = false, links = headerNavLinks }: SiteHeaderProps) {
+  const whatsAppHref = useWhatsAppHref();
   const pathname = usePathname();
   const menuId = useId();
   // In-page section links of the current page drive the scrollspy.
@@ -335,7 +337,7 @@ export function SiteHeader({ blendWithHero = false, links = headerNavLinks }: Si
             </a>
           </p>
           <a
-            href={getWhatsAppHref()}
+            href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("header_mobile")}
