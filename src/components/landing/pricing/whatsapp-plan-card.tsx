@@ -1,5 +1,7 @@
 "use client";
 
+import { useSubscriberWord } from "@/components/landing/landing-campaign";
+
 import type { CSSProperties } from "react";
 
 import { SignupButton } from "@/components/landing/signup-button";
@@ -55,6 +57,7 @@ export function WhatsappPlanCard({
   className?: string;
 }) {
   const current = STOPS[stop];
+  const word = useSubscriberWord();
   const custom = current.students === null;
   const yearly = interval === "yearly";
   const cents = custom ? 0 : yearly ? current.priceYearly : current.priceMonthly;
@@ -82,7 +85,7 @@ export function WhatsappPlanCard({
             htmlFor="assinantes-no-whatsapp"
             className="text-xl font-semibold tracking-[-0.015em] text-balance"
           >
-            Até quantos assinantes você cobra todo mês?
+            Até quantos {word.many} você cobra todo mês?
           </label>
           <div className="relative pb-7">
             <input
@@ -93,7 +96,7 @@ export function WhatsappPlanCard({
               step={1}
               value={stop}
               onChange={(event) => select(Number(event.target.value))}
-              aria-valuetext={custom ? "Mais de 200 assinantes" : `Até ${current.students} assinantes`}
+              aria-valuetext={custom ? `Mais de 200 ${word.many}` : `Até ${current.students} ${word.many}`}
               className="plan-range"
               style={
                 {

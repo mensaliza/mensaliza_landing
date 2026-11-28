@@ -20,24 +20,43 @@ function Field({ label, value, className }: { label: string; value: string; clas
   );
 }
 
-function StudentFormPiece() {
+/** The example filled in on the first two steps. Defaults are the home's. */
+export type SetupExample = {
+  formTitle: string;
+  name: string;
+  value: string;
+  whatsapp: string;
+  day: string;
+  pixKey: string;
+};
+
+const HOME_EXAMPLE: SetupExample = {
+  formTitle: "Novo assinante",
+  name: "Ana",
+  value: "R$ 150,00",
+  whatsapp: "(11) 98765-4321",
+  day: "Dia 17",
+  pixKey: "rafapersonal@email.com",
+};
+
+function StudentFormPiece({ example }: { example: SetupExample }) {
   return (
     <div className="bento-piece w-[13.5rem] rounded-xl p-3">
-      <span className="text-[12px] font-semibold">Novo assinante</span>
+      <span className="text-[12px] font-semibold">{example.formTitle}</span>
       <div className="mt-2 grid grid-cols-[1fr_5rem] gap-2">
-        <Field label="Nome" value="Ana" />
-        <Field label="Valor" value="R$ 150,00" />
-        <Field label="WhatsApp" value="(11) 98765-4321" />
-        <Field label="Vencimento" value="Dia 17" />
+        <Field label="Nome" value={example.name} />
+        <Field label="Valor" value={example.value} />
+        <Field label="WhatsApp" value={example.whatsapp} />
+        <Field label="Vencimento" value={example.day} />
       </div>
     </div>
   );
 }
 
-function PixKeyPiece() {
+function PixKeyPiece({ example }: { example: SetupExample }) {
   return (
     <div className="bento-piece w-[13.5rem] rounded-xl p-3">
-      <Field label="Sua chave Pix" value="rafapersonal@email.com" />
+      <Field label="Sua chave Pix" value={example.pixKey} />
       <span className="mt-2.5 inline-flex h-6 items-center gap-1.5 rounded-full bg-[#d3f8dd] px-2.5 text-[11.5px] font-semibold text-[#047a33]">
         <CheckIcon className="size-3" strokeWidth={3} aria-hidden />
         Chave salva
@@ -60,17 +79,28 @@ function AuthorizationPiece() {
   );
 }
 
-const PIECES: { piece: ReactNode; whatsapp?: boolean }[] = [
-  { piece: <StudentFormPiece /> },
-  { piece: <PixKeyPiece /> },
-  { piece: <AuthorizationPiece />, whatsapp: true },
-];
+export type SetupStep = { title: string; description: string };
 
-export function SetupSteps({ className }: { className?: string }) {
+/** Always three steps: each one has its piece of the app (form, Pix key, authorization). */
+export function SetupSteps({
+  className,
+  steps = professionalSteps,
+  example = HOME_EXAMPLE,
+}: {
+  className?: string;
+  steps?: readonly [SetupStep, SetupStep, SetupStep];
+  example?: SetupExample;
+}) {
+  const pieces: { piece: ReactNode; whatsapp?: boolean }[] = [
+    { piece: <StudentFormPiece example={example} /> },
+    { piece: <PixKeyPiece example={example} /> },
+    { piece: <AuthorizationPiece />, whatsapp: true },
+  ];
+
   return (
     <ol className={cn("flex list-none flex-col gap-4 p-0", className)}>
-      {professionalSteps.map((step, index) => {
-        const { piece, whatsapp } = PIECES[index];
+      {steps.map((step, index) => {
+        const { piece, whatsapp } = pieces[index];
         return (
           <li
             key={step.title}

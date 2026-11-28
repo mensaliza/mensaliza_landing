@@ -14,7 +14,8 @@ export {
 
 /**
  * Free-trial length shown on the site. Must match `SIGNUP_TRIAL_DAYS` in the
- * app's production env (signups on 2026-11-09 report `trial_days: 14`).
+ * app's production env (signups on 2026-11-09 report `trial_days: 14`; confirmed 14 on
+ * 2026-11-28). The app's code default is 30, so the env is what counts.
  */
 export const TRIAL_DAYS = 14;
 
@@ -25,7 +26,7 @@ export const SIGNUP_CTA_LABEL = `Testar ${TRIAL_DAYS} dias grátis`;
 export const SIGNUP_CTA_SHORT_LABEL = "Testar grátis";
 
 /** The deal, in one line, next to every primary button. */
-export const TRIAL_TERMS = `${TRIAL_DAYS} dias grátis · nada é cobrado hoje · cancele quando quiser`;
+export const TRIAL_TERMS = `${TRIAL_DAYS} dias grátis · pede cartão, mas nada é cobrado hoje · cancele quando quiser`;
 
 export const navLinks = [
   { label: "Como funciona", href: "/#como-funciona" },

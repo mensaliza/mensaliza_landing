@@ -26,7 +26,17 @@ export type LandingSectionId =
   | "como_funciona"
   | "precos"
   | "faq"
+  | "depoimentos"
   | "cta_final";
+
+/**
+ * Who a campaign page is for. Sent as the `audience` property on every event
+ * of that page (see `LandingCampaignProvider`), so the home funnel and each
+ * campaign funnel use the same event and section names.
+ */
+export const TENNIS_LANDING_AUDIENCE = "professores_tenis" as const;
+
+export type LandingAudience = typeof TENNIS_LANDING_AUDIENCE;
 
 export type LandingNavSource = "header" | "header_mobile" | "footer";
 

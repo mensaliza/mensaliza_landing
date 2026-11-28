@@ -1,7 +1,10 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import Link from "next/link";
 
+import type { HeaderNavLink } from "@/components/landing/site-header";
 import { SignupButton } from "@/components/landing/signup-button";
 import { trackWhatsAppClick } from "@/components/landing/whatsapp-floating-button";
 import { Logo } from "@/components/logo";
@@ -12,7 +15,6 @@ import {
   INSTAGRAM_URL,
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP_DISPLAY,
-  SUPPORT_WHATSAPP_URL,
   getLoginLinkProps,
 } from "@/lib/site-urls";
 
@@ -41,8 +43,19 @@ function InstagramGlyph() {
   );
 }
 
-export function SiteFooter() {
+type SiteFooterProps = {
+  /** Campaign pages list their own sections. Defaults to the home's. */
+  links?: readonly HeaderNavLink[];
+  /** Line under the logo. */
+  tagline?: string;
+};
+
+export function SiteFooter({
+  links = navLinks,
+  tagline = "Cobrança de mensalidade no WhatsApp. O Pix cai direto na sua conta.",
+}: SiteFooterProps = {}) {
   const loginLink = getLoginLinkProps();
+  const whatsAppHref = useWhatsAppHref();
 
   return (
     <footer className="border-t border-border bg-background px-4 py-12 text-foreground sm:px-6 sm:py-16 lg:px-8">
@@ -57,7 +70,7 @@ export function SiteFooter() {
               <Logo size="md" />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground text-pretty">
-              Cobrança de mensalidade no WhatsApp. O Pix cai direto na sua conta.
+              {tagline}
             </p>
             <div className="flex flex-col gap-2">
               <p className="font-heading text-sm font-semibold tracking-[-0.01em] text-foreground">
@@ -78,14 +91,16 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3">
             <p className="font-heading text-sm font-semibold tracking-[-0.01em] text-foreground">Navegação</p>
             <nav aria-label="Links do rodapé" className="flex flex-col">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   className={footerLinkClassName}
                   onClick={() =>
                     trackLandingNavClicked({
-                      target_section: link.href.replace(/^\/#?/, ""),
+                      target_section: link.href.includes("#")
+                        ? link.href.slice(link.href.indexOf("#") + 1)
+                        : link.href.replace(/^\//, ""),
                       source: "footer",
                     })
                   }
@@ -138,7 +153,7 @@ export function SiteFooter() {
               {SUPPORT_EMAIL}
             </a>
             <a
-              href={SUPPORT_WHATSAPP_URL}
+              href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Falar com o suporte no WhatsApp: ${SUPPORT_WHATSAPP_DISPLAY}`}

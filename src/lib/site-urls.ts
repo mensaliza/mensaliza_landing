@@ -55,9 +55,15 @@ export function getLoginLinkProps(): { href: string } {
   return { href: getLoginHref() };
 }
 
+/** `ref` on the sign-up URL for each campaign page. Home links carry none. */
+export const TENNIS_SIGNUP_CAMPAIGN_REF = "professores-de-tenis" as const;
+
+export type SignupCampaignRef = typeof TENNIS_SIGNUP_CAMPAIGN_REF;
+
 export function getSignupHref(options?: {
   plan?: string;
   interval?: "monthly" | "yearly";
+  ref?: SignupCampaignRef;
 }): string {
   const base = appHref("/auth/register");
 
@@ -68,6 +74,9 @@ export function getSignupHref(options?: {
   if (options?.interval) {
     params.set("interval", options.interval);
   }
+  if (options?.ref) {
+    params.set("ref", options.ref);
+  }
 
   const query = params.toString();
   return query ? `${base}?${query}` : base;
@@ -76,6 +85,7 @@ export function getSignupHref(options?: {
 export function getSignupLinkProps(options?: {
   plan?: string;
   interval?: "monthly" | "yearly";
+  ref?: SignupCampaignRef;
 }): { href: string } {
   return { href: getSignupHref(options) };
 }

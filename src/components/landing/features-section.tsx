@@ -21,7 +21,23 @@ const spans = {
   atrasados: "lg:col-span-7",
 } as const;
 
-export function FeaturesSection() {
+type FeatureId = (typeof features)[number]["id"];
+
+/** Copy for a campaign page; the four scenes stay the same. The home uses the defaults. */
+export type FeaturesContent = {
+  title: string;
+  description: string;
+  items: readonly { id: FeatureId; title: string; description: string }[];
+};
+
+const HOME_FEATURES: FeaturesContent = {
+  title: "O seu painel",
+  description:
+    "Enquanto o WhatsApp cobra, você acompanha tudo num lugar só, no celular ou no computador.",
+  items: features,
+};
+
+export function FeaturesSection({ content = HOME_FEATURES }: { content?: FeaturesContent }) {
   return (
     <SectionShell id="funcionalidades" labelledBy="funcionalidades-titulo" analyticsSection="funcionalidades">
       <div className="flex max-w-3xl flex-col gap-3">
@@ -29,15 +45,15 @@ export function FeaturesSection() {
           id="funcionalidades-titulo"
           className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-balance"
         >
-          O seu painel
+          {content.title}
         </h2>
         <p className="text-lg leading-relaxed text-foreground/75 text-pretty">
-          Enquanto o WhatsApp cobra, você acompanha tudo num lugar só, no celular ou no computador.
+          {content.description}
         </p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        {features.map((feature) => {
+        {content.items.map((feature) => {
           const Scene = scenes[feature.id];
           return (
             <BentoCard

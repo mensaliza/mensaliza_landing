@@ -4,6 +4,8 @@ import { CheckIcon } from "lucide-react";
 
 import { cn } from "cn";
 
+import { formatReais, useExampleFee } from "@/components/landing/landing-campaign";
+
 import { StatusChip } from "./status-chip";
 import { useStepLoop } from "./use-step-loop";
 
@@ -22,6 +24,7 @@ export function ProofScene() {
   const { ref, step, reducedMotion } = useStepLoop(STEPS, 2);
   const confirmed = step === 2;
   const cursorOnButton = step >= 1;
+  const fee = useExampleFee();
 
   return (
     <div
@@ -47,7 +50,7 @@ export function ProofScene() {
             )}
           </div>
           <p className="mt-0.5 text-[12px] text-foreground/55">Ana enviou às 14:07</p>
-          <p className="mt-3 text-[1.375rem] leading-none font-semibold tracking-[-0.02em] tabular-nums">R$ 150,00</p>
+          <p className="mt-3 text-[1.375rem] leading-none font-semibold tracking-[-0.02em] tabular-nums">{formatReais(fee)}</p>
           <div aria-hidden className="mt-3 flex flex-col gap-1.5">
             <span className="h-1.5 w-11/12 rounded-full bg-foreground/[0.07]" />
             <span className="h-1.5 w-3/4 rounded-full bg-foreground/[0.07]" />

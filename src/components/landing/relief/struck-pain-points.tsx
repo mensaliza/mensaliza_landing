@@ -45,10 +45,12 @@ function PainPoint({ before, after }: { before: string; after: string }) {
   );
 }
 
-export function StruckPainPoints() {
+export type PainPointItem = { before: string; after: string };
+
+export function StruckPainPoints({ items = painPoints }: { items?: readonly PainPointItem[] }) {
   return (
     <ul className="list-none p-0">
-      {painPoints.map((item) => (
+      {items.map((item) => (
         <PainPoint key={item.before} before={item.before} after={item.after} />
       ))}
     </ul>

@@ -1,9 +1,10 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import { cn } from "cn";
 
 import { trackLandingCta, type LandingCtaLocation } from "@/lib/landing-analytics";
-import { getWhatsAppHref } from "@/lib/site-urls";
 
 const WHATSAPP_LABEL = "Falar com o Mensaliza no WhatsApp";
 
@@ -27,9 +28,10 @@ export function trackWhatsAppClick(location: LandingCtaLocation) {
 }
 
 export function WhatsAppFloatingButton() {
+  const whatsAppHref = useWhatsAppHref();
   return (
     <a
-      href={getWhatsAppHref()}
+      href={whatsAppHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={WHATSAPP_LABEL}

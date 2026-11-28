@@ -1,8 +1,10 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { LoginLink } from "@/components/landing/login-link";
 import { SignupButton } from "@/components/landing/signup-button";
@@ -12,27 +14,34 @@ import { SIGNUP_CTA_LABEL, SIGNUP_CTA_SHORT_LABEL, headerNavLinks } from "@/lib/
 import { trackLandingCta, trackLandingNavClicked } from "@/lib/landing-analytics";
 import {
   getLoginLinkProps,
-  getWhatsAppHref,
   SUPPORT_WHATSAPP_DISPLAY,
 } from "@/lib/site-urls";
 import { cn } from "cn";
 
-const SECTION_LINKS = headerNavLinks.filter((link) => link.href.startsWith("/#"));
+export type HeaderNavLink = { label: string; href: string };
 
-type HeaderHref = (typeof headerNavLinks)[number]["href"];
+type HeaderHref = string;
 
 type SiteHeaderProps = {
   /** When true, header starts flush/transparent over the hero and becomes a floating bar on scroll. */
   blendWithHero?: boolean;
+  /** Campaign pages pass their own sections (`/pagina#secao`). Defaults to the home's. */
+  links?: readonly HeaderNavLink[];
 };
 
+/** `"/#precos"` → `"/"`, `"/professores-de-tenis#faq"` → `"/professores-de-tenis"`. */
+function pagePath(href: string) {
+  const hash = href.indexOf("#");
+  return hash === -1 ? href : href.slice(0, hash) || "/";
+}
+
 /** The section whose box crosses a line at 35% of the viewport height. */
-function getActiveSectionHref(): HeaderHref | null {
+function getActiveSectionHref(sectionLinks: readonly HeaderNavLink[]): HeaderHref | null {
   const probe = window.innerHeight * 0.35;
   let current: HeaderHref | null = null;
 
-  for (const link of SECTION_LINKS) {
-    const section = document.getElementById(link.href.slice(2));
+  for (const link of sectionLinks) {
+    const section = document.getElementById(link.href.slice(link.href.indexOf("#") + 1));
     if (!section) continue;
     const rect = section.getBoundingClientRect();
     if (rect.top <= probe && rect.bottom > probe) current = link.href;
@@ -42,13 +51,20 @@ function getActiveSectionHref(): HeaderHref | null {
 }
 
 function toAnalyticsTarget(href: string) {
-  return href.replace(/^\/#?/, "");
+  const hash = href.indexOf("#");
+  return hash === -1 ? href.replace(/^\//, "") : href.slice(hash + 1);
 }
 
-export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
+export function SiteHeader({ blendWithHero = false, links = headerNavLinks }: SiteHeaderProps) {
+  const whatsAppHref = useWhatsAppHref();
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const menuId = useId();
+  // In-page section links of the current page drive the scrollspy.
+  const sectionLinks = useMemo(
+    () => links.filter((link) => link.href.includes("#") && pagePath(link.href) === pathname),
+    [links, pathname]
+  );
+  const hasSections = sectionLinks.length > 0;
 
   const [atTop, setAtTop] = useState(blendWithHero);
   const [sectionHref, setSectionHref] = useState<HeaderHref | null>(null);
@@ -61,7 +77,7 @@ export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
 
   const activeHref: HeaderHref | null = pathname.startsWith("/blog")
     ? "/blog"
-    : isHome
+    : hasSections
       ? sectionHref
       : null;
 
@@ -72,7 +88,7 @@ export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
     const sync = () => {
       frame = 0;
       setAtTop(blendWithHero && window.scrollY < 8);
-      setSectionHref(isHome ? getActiveSectionHref() : null);
+      setSectionHref(hasSections ? getActiveSectionHref(sectionLinks) : null);
     };
 
     const onScroll = () => {
@@ -87,7 +103,7 @@ export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [blendWithHero, isHome]);
+  }, [blendWithHero, hasSections, sectionLinks]);
 
   /* Active-section capsule: slides between links, fades when nothing is active. */
   const measureIndicator = useCallback(() => {
@@ -188,7 +204,7 @@ export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
           aria-label="Navegação principal"
           className="relative hidden items-center gap-1 lg:flex"
         >
-          {headerNavLinks.map((link) => {
+          {links.map((link) => {
             const active = link.href === activeHref;
             return (
               <Link
@@ -271,7 +287,7 @@ export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
       >
         <nav aria-label="Menu mobile" className="mx-auto w-full max-w-5xl">
           <ul className="flex flex-col">
-            {headerNavLinks.map((link) => {
+            {links.map((link) => {
               const active = link.href === activeHref;
               return (
                 <li key={link.href} className="border-b border-border/70">
@@ -321,7 +337,7 @@ export function SiteHeader({ blendWithHero = false }: SiteHeaderProps) {
             </a>
           </p>
           <a
-            href={getWhatsAppHref()}
+            href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("header_mobile")}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useWhatsAppHref } from "@/components/landing/landing-campaign";
+
 import { SectionShell } from "@/components/landing/section-shell";
 import { trackWhatsAppClick } from "@/components/landing/whatsapp-floating-button";
 import {
@@ -10,9 +12,17 @@ import {
 } from "@/components/ui/accordion";
 import { faqItems } from "@/lib/landing-content";
 import { trackLandingFaqExpanded } from "@/lib/landing-analytics";
-import { getWhatsAppHref } from "@/lib/site-urls";
 
-export function FaqSection() {
+/** Copy for a campaign page; the home uses the defaults. */
+export type FaqContent = {
+  title: string;
+  items: readonly { question: string; answer: string }[];
+};
+
+const HOME_FAQ: FaqContent = { title: "Dúvidas antes de começar", items: faqItems };
+
+export function FaqSection({ content = HOME_FAQ }: { content?: FaqContent }) {
+  const whatsAppHref = useWhatsAppHref();
   return (
     <SectionShell id="faq" labelledBy="faq-titulo" tinted analyticsSection="faq">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">
@@ -21,12 +31,12 @@ export function FaqSection() {
             id="faq-titulo"
             className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-balance"
           >
-            Dúvidas antes de começar
+            {content.title}
           </h2>
           <p className="text-lg leading-relaxed text-foreground/75 text-pretty">
             Não achou a sua?{" "}
             <a
-              href={getWhatsAppHref()}
+              href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick("faq")}
@@ -43,11 +53,11 @@ export function FaqSection() {
           className="flex w-full flex-col gap-2"
           onValueChange={(value) => {
             if (!value || Array.isArray(value)) return;
-            const item = faqItems.find((faq) => faq.question === value);
+            const item = content.items.find((faq) => faq.question === value);
             if (item) trackLandingFaqExpanded(item.question);
           }}
         >
-          {faqItems.map((item) => (
+          {content.items.map((item) => (
             <AccordionItem
               key={item.question}
               value={item.question}

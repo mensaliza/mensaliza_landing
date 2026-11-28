@@ -11,9 +11,21 @@ import type { DemoStage } from "./whatsapp-conversation-demo";
  * activity, with the same times as the messages in the phone. Example data, like the chat.
  */
 
-const EXPECTED = 2400;
-const RECEIVED_BEFORE = 1700;
-const ANA_VALUE = 150;
+/** The month in the card. Defaults are the home's example (Ana pays R$ 150). */
+export type PanelMonth = {
+  subscriberName: string;
+  /** What this subscriber pays, in reais. */
+  amount: number;
+  receivedBefore: number;
+  expected: number;
+};
+
+const HOME_MONTH: PanelMonth = {
+  subscriberName: "Ana",
+  amount: 150,
+  receivedBefore: 1700,
+  expected: 2400,
+};
 
 /** Same times as the bubbles in the phone; short enough to stay on one line. */
 const ACTIVITY: Record<DemoStage, { text: string; time: string }> = {
@@ -25,17 +37,26 @@ const ACTIVITY: Record<DemoStage, { text: string; time: string }> = {
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
-export function PanelCard({ stage, className }: { stage: DemoStage; className?: string }) {
+export function PanelCard({
+  stage,
+  month = HOME_MONTH,
+  className,
+}: {
+  stage: DemoStage;
+  month?: PanelMonth;
+  className?: string;
+}) {
+  const { subscriberName, amount, receivedBefore, expected } = month;
   const paid = stage === "confirmed";
-  const received = useCountUp(paid ? RECEIVED_BEFORE + ANA_VALUE : RECEIVED_BEFORE);
-  const progress = Math.round(((paid ? RECEIVED_BEFORE + ANA_VALUE : RECEIVED_BEFORE) / EXPECTED) * 100);
+  const received = useCountUp(paid ? receivedBefore + amount : receivedBefore);
+  const progress = Math.round(((paid ? receivedBefore + amount : receivedBefore) / expected) * 100);
 
   const activity = ACTIVITY[stage];
 
   return (
     <div
       role="img"
-      aria-label="Exemplo do painel do profissional: quando a Ana manda o comprovante e você confirma, o recebido do mês sobe de R$ 1.700 para R$ 1.850."
+      aria-label={`Exemplo do painel do profissional: quando ${subscriberName} manda o comprovante e você confirma, o recebido do mês sobe de ${brl.format(receivedBefore)} para ${brl.format(receivedBefore + amount)}.`}
       className={cn(
         "panel-statement relative flex flex-col overflow-hidden rounded-[1.5rem] bg-primary p-4 text-white lg:p-5",
         className
@@ -53,13 +74,13 @@ export function PanelCard({ stage, className }: { stage: DemoStage; className?: 
         />
       </div>
       <span className="mt-1.5 text-[11px] text-white/75 tabular-nums">
-        {progress}% de {brl.format(EXPECTED)} previstos
+        {progress}% de {brl.format(expected)} previstos
       </span>
 
       <div className="mt-4 border-t border-white/20 pt-3">
         <div key={stage} className="panel-activity flex flex-col gap-0.5 leading-snug">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-[13px] font-semibold">Ana</span>
+            <span className="text-[13px] font-semibold">{subscriberName}</span>
             <span className="text-[11px] text-white/70 tabular-nums">{activity.time}</span>
           </div>
           <span className="truncate text-[12px] text-white/80">{activity.text}</span>

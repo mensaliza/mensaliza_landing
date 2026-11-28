@@ -3,33 +3,43 @@
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 
+import { useLandingCampaign, useSubscriberWord } from "@/components/landing/landing-campaign";
 import { BillingIntervalSwitch } from "@/components/landing/pricing/billing-interval-switch";
 import { WhatsappPlanCard } from "@/components/landing/pricing/whatsapp-plan-card";
 import { SectionShell } from "@/components/landing/section-shell";
 import { TRIAL_TERMS, pricingPlans } from "@/lib/landing-content";
 import type { BillingInterval } from "@/lib/landing-analytics";
 
-const ESSENTIAL_STOP = Math.max(
-  0,
-  pricingPlans.findIndex((plan) => plan.id === "essential")
-);
-
-/** Said once for every plan, instead of repeating the same lines in each card. */
-const includedInAll = [
-  "Cobrança e comprovante no WhatsApp",
-  "Assinantes ilimitados no painel",
-  "Pix direto na sua conta",
-  "Previsão do mês e alerta de atraso",
-  "Sem fidelidade",
-];
+/** Slider stop for a plan id; Essential when the id is missing or unknown. */
+function stopFor(planId: string | undefined) {
+  const index = pricingPlans.findIndex((plan) => plan.id === (planId ?? "essential"));
+  return index >= 0 ? index : Math.max(0, pricingPlans.findIndex((plan) => plan.id === "essential"));
+}
 
 /**
  * One card instead of five look-alike ones: every plan charges on WhatsApp, so the only choice
  * is how many subscribers. Defaults to 100 (Essential), the plan most people land on.
  */
-export function PricingSection() {
+export function PricingSection({
+  title = "Cadastre quantos assinantes quiser. Pague só pelos que o Mensaliza cobra.",
+}: {
+  /** Heading for a campaign page; the home uses the default. */
+  title?: string;
+} = {}) {
   const [interval, setBillingInterval] = useState<BillingInterval>("monthly");
-  const [stop, setStop] = useState(ESSENTIAL_STOP);
+  // A campaign page opens the slider on its own plan (the one its sign-up buttons preselect).
+  const campaign = useLandingCampaign();
+  const [stop, setStop] = useState(() => stopFor(campaign?.plan));
+  const word = useSubscriberWord();
+
+  /** Said once for every plan, instead of repeating the same lines in each card. */
+  const includedInAll = [
+    "Cobrança e comprovante no WhatsApp",
+    `${word.Many} ilimitados no painel`,
+    "Pix direto na sua conta",
+    "Previsão do mês e alerta de atraso",
+    "Sem fidelidade",
+  ];
 
   return (
     <SectionShell id="precos" labelledBy="precos-titulo" analyticsSection="precos">
@@ -42,7 +52,7 @@ export function PricingSection() {
               id="precos-titulo"
               className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-balance"
             >
-              Cadastre quantos assinantes quiser. Pague só pelos que o Mensaliza cobra.
+              {title}
             </h2>
             <p className="text-[15px] font-medium text-foreground/75">{TRIAL_TERMS}</p>
           </div>
