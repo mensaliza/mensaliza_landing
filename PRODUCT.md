@@ -20,7 +20,7 @@ Secondary audience: existing Mensaliza customers clicking **Entrar** from the la
 
 Mensaliza is automated monthly billing for professionals with assinantes. It organizes the subscriber base, sends WhatsApp payment reminders on the correct due date, facilitates Pix payment via a link, and centralizes comprovante approval in a dashboard—without processing payments or holding funds.
 
-Success looks like: visitors who recognize their billing pain schedule a demo; demo attendees convert to paid plans; the landing page clearly communicates that money goes direct to the professional's account and that cobrança doesn't have to feel awkward.
+Success looks like: visitors who recognize their billing pain start the free trial; trial accounts convert to paid plans; the landing page clearly communicates that money goes direct to the professional's account and that cobrança doesn't have to feel awkward.
 
 ## Positioning
 
@@ -28,16 +28,17 @@ Cobrança mensal automática via WhatsApp que não processa pagamentos—organiz
 
 ## Conversion & proof
 
-- Primary CTA: **Agendar demonstração** (free demo, no commitment, setup in minutes)
+- Primary CTA: **Testar 14 dias grátis** (`SIGNUP_CTA_LABEL` in `src/lib/landing-content.ts`) → self-service sign-up at `app.mensaliza.com/auth/register?plan=<slug>&interval=monthly|yearly` with UTMs. Next to every primary button: *14 dias grátis · pede cartão, mas nada é cobrado hoje · cancele quando quiser* (`TRIAL_TERMS`). The trial length must match `SIGNUP_TRIAL_DAYS` in the app's production env.
 - Secondary CTA: **Entrar** (link to SaaS app for existing accounts)
+- Enterprise (more than 200 assinantes) and questions: the support WhatsApp (`SUPPORT_WHATSAPP_URL` in `src/lib/site-urls.ts`).
 - The line a visitor remembers after 10 seconds: *Pare de cobrar seus clientes um por um. Deixe o Mensaliza fazer isso por você.*
 - Belief ladder:
   1. Cobrar mensalidade na mão (WhatsApp + planilha) consome tempo e gera constrangimento.
   2. Existe uma forma automática que não exige maquininha nem intermediário—o dinheiro continua indo direto para mim.
   3. Meus clientes já usam WhatsApp e Pix; não precisam instalar nada novo.
   4. Eu mantenho controle total dos comprovantes e da base de assinantes.
-  5. Uma demonstração rápida mostra que funciona para o meu tipo de profissão.
-- Proof on hand: copy-complete landing with product mockups (WhatsApp preview, due-date ruler, dashboard visuals). Placeholders pending launch: demo video embed, confirmed plan pricing, app login URL, demo scheduling URL (Calendly/WhatsApp), testimonials or client logos. Collect real proof in `.impeccable/assets/proof/` when available.
+  5. Posso testar de graça e ver a mensagem chegar no WhatsApp antes de pagar.
+- Proof on hand: copy-complete landing with product mockups (WhatsApp preview, due-date ruler, dashboard visuals). Plan pricing is confirmed and mirrors `MENSALIZA_PLANS` in the app (Basic R$ 29 to Scale R$ 179). Still missing: testimonials or client logos. Collect real proof in `.impeccable/assets/proof/` when available.
 
 ## Brand Personality
 
@@ -63,7 +64,7 @@ Brand color: **`#FE5B0D`** (`oklch(0.68 0.211 40)`) — sole chromatic accent fo
 2. **Transparência sobre o dinheiro** — Always make clear: Pix goes direct to the professional, no payment processing, no maquininha. Trust is earned through clarity, not fine print.
 3. **Mostrar o fluxo real** — Prefer concrete artifacts (WhatsApp message preview, due-date status, comprovante approval) over abstract feature bullets alone.
 4. **Simples para os dois lados** — Parallel clarity for the professional's four steps and the end client's five steps; neither audience should feel they're entering a complex system.
-5. **Demo antes de preço fechado** — Pricing is directional until confirmed in demo; CTAs lead to conversation, not self-serve checkout.
+5. **Testar antes de pagar** — Prices are published and final; the primary CTA is the self-service free trial, and the visitor should see the real WhatsApp message before paying. Conversation (WhatsApp) is for Enterprise and doubts.
 
 ## Accessibility & Inclusion
 

@@ -1,5 +1,7 @@
 # Mensaliza — Copy da Landing Page
 
+> ⚠️ **Documento histórico (rascunho de out/2026).** Não é a copy publicada. Planos, preços e CTAs daqui estão desatualizados (placeholders R$ 49/99/199 e "Agendar demonstração"). A copy viva está em `src/lib/landing-content.ts`, e os planos espelham o `MENSALIZA_PLANS` do mensaliza_app (Basic R$ 29 a Scale R$ 179). O CTA atual é "Testar 14 dias grátis".
+
 Documento de referência para a landing one-page do Mensaliza.  
 Todas as seções usam âncoras internas — sem navegação para outras páginas.
 

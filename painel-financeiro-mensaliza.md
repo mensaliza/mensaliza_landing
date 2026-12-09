@@ -35,14 +35,17 @@ type Plan = {
 };
 ```
 
-### Valores iniciais (iguais à landing atual)
+### Valores iniciais (catálogo de nov/2026, `MENSALIZA_PLANS` do mensaliza_app)
 
-| Assinantes | Mensalidade | Participação inicial |
-|-----------:|------------:|---------------------:|
-| 25 | R$ 69 | 40% |
-| 50 | R$ 109 | 30% |
-| 100 | R$ 139 | 20% |
-| 150 | R$ 199 | 10% |
+| Plano | Assinantes | Mensalidade | Participação inicial |
+|---|-----------:|------------:|---------------------:|
+| Basic | 25 | R$ 29 | 30% |
+| Plus | 50 | R$ 59 | 30% |
+| Essential | 100 | R$ 99 | 20% |
+| Business | 150 | R$ 139 | 15% |
+| Scale | 200 | R$ 179 | 5% |
+
+> A participação inicial é só um ponto de partida para a simulação, não um dado real. Até nov/2026 este arquivo usava outra tabela (25/50/100/150 por R$ 69/109/139/199), que nunca foi a da landing.
 
 ### Premissas iniciais
 
@@ -190,29 +193,29 @@ Disclaimer obrigatório no rodapé:
 
 ## Exemplos de validação (use como testes)
 
-### Plano 25 / R$ 69 / custo 0.35 / imposto 15.5% / meta 70%
+### Plano 25 / R$ 29 / custo 0.35 / imposto 15.5% / meta 70%
 
 - serviceCost = 25 × 0.35 = **8.75**
-- grossProfit = 69 − 8.75 = **60.25**
-- grossMargin = 60.25 / 69 ≈ **87.32%**
-- tax = 69 × 0.155 ≈ **10.695**
-- afterTaxProfit = 60.25 − 10.695 ≈ **49.555**
-- pricePerSubscriber = 69 / 25 = **2.76**
+- grossProfit = 29 − 8.75 = **20.25**
+- grossMargin = 20.25 / 29 ≈ **69.83%** (abaixo da meta de 70%)
+- tax = 29 × 0.155 ≈ **4.495**
+- afterTaxProfit = 20.25 − 4.495 ≈ **15.755**
+- pricePerSubscriber = 29 / 25 = **1.16**
 - minimumPrice = 8.75 / (1 − 0.70) ≈ **29.17**
 
-### Plano 50 / R$ 109
+### Plano 50 / R$ 59
 
 - serviceCost = **17.50**
-- grossMargin ≈ **83.94%**
-- pricePerSubscriber = **2.18**
+- grossMargin = 41.50 / 59 ≈ **70.34%**
+- pricePerSubscriber = **1.18**
 
-### Consolidado (100 profissionais, mix 40/30/20/10)
+### Consolidado (100 profissionais, mix 30/30/20/15/5)
 
 Deve somar receita ponderada:
 
-`40%×69 + 30%×109 + 20%×139 + 10%×199 = 27.6 + 32.7 + 27.8 + 19.9 = R$ 108/profissional`
+`30%×29 + 30%×59 + 20%×99 + 15%×139 + 5%×179 = 8.7 + 17.7 + 19.8 + 20.85 + 8.95 = R$ 76/profissional`
 
-→ receita bruta ≈ **R$ 10.800**
+→ receita bruta ≈ **R$ 7.600**
 
 ---
 
