@@ -31,6 +31,9 @@ export const OG_IMAGE = {
 
 export const BRAND_THEME_COLOR = "#FE5B0D";
 
+/** Square logo for structured data (Google wants a logo, not the 1200×630 share banner). */
+export const LOGO_IMAGE_PATH = "/web-app-manifest-512x512.png";
+
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
@@ -141,7 +144,7 @@ export function buildOrganizationJsonLd(): JsonLd {
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl(OG_IMAGE.url),
+    logo: absoluteUrl(LOGO_IMAGE_PATH),
     description: DEFAULT_DESCRIPTION,
     sameAs: [INSTAGRAM_URL],
     contactPoint: {
@@ -347,7 +350,7 @@ export function buildBlogPostingJsonLd(post: {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
-      logo: { "@type": "ImageObject", url: absoluteUrl(OG_IMAGE.url) },
+      logo: { "@type": "ImageObject", url: absoluteUrl(LOGO_IMAGE_PATH), width: 512, height: 512 },
     },
   };
 }
